@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان مصطفى ١ — الهرمونات وعلاقتها بالتناسل</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#15202b; --muted:#5d6b7a;
+    --accent:#0f766e; --accent-soft:#e6f4f1;
+    --ok:#137a3f; --ok-bg:#e7f6ec; --bad:#b42318; --bad-bg:#fdecea;
+    --line:#e2e8ee;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", "Arial", system-ui, sans-serif;
+    font-size:17px; line-height:1.85;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+  header.top{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;margin-bottom:12px;
+  }
+  header.top h1{font-size:19px;margin:0 0 4px;line-height:1.5}
+  header.top p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .bar{flex:1;height:9px;background:#e8edf2;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s ease}
+  .bar-num{font-size:13px;color:var(--muted);min-width:62px;text-align:left;font-variant-numeric:tabular-nums}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px;margin-bottom:12px;
+  }
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{
+    font-size:12px;padding:3px 10px;border-radius:99px;background:#eef2f6;color:#3d4a58;
+    border:1px solid #e1e8ef;
+  }
+  .chip.slide{background:var(--accent-soft);color:#0b5d57;border-color:#cfe9e4}
+  .chip.exam{background:#fff4e5;color:#8a5300;border-color:#f3ddba}
+  .qtext{font-size:18.5px;font-weight:600;line-height:1.9;margin:2px 0 14px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+    background:#fbfcfd;border:1.5px solid #dde5ec;border-radius:12px;
+    padding:11px 13px;font:inherit;color:inherit;cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .k{
+    flex:0 0 26px;height:26px;border-radius:50%;background:#eef2f6;color:#41505f;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:2px;
+  }
+  .opt .t{flex:1;font-size:16.5px;line-height:1.75}
+  .opt.chosen{border-color:#8ea4b6;background:#f2f6fa}
+  .opt.correct{border-color:#9ed3b0;background:var(--ok-bg)}
+  .opt.correct .k{background:#bfe4ca;color:#0d5c30}
+  .opt.wrong{border-color:#f0b3ad;background:var(--bad-bg)}
+  .opt.wrong .k{background:#f6c9c4;color:#8f1d14}
+  .opt:disabled{cursor:default}
+  .termbox{display:flex;flex-direction:column;gap:10px}
+  input.answer{
+    width:100%;padding:12px 14px;border:1.5px solid #dde5ec;border-radius:12px;
+    font:inherit;color:inherit;background:#fbfcfd;
+  }
+  input.answer:focus{outline:none;border-color:var(--accent);background:#fff}
+  input.answer:disabled{background:#f2f5f8;color:#4a5866}
+  .hint{font-size:13px;color:var(--muted);line-height:1.6}
+  .fb{
+    margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.8;
+    border:1px solid;
+  }
+  .fb.ok{background:var(--ok-bg);border-color:#bfe4ca}
+  .fb.no{background:var(--bad-bg);border-color:#f3c8c3}
+  .fb .head{font-weight:700;margin-bottom:6px}
+  .fb.ok .head{color:var(--ok)}
+  .fb.no .head{color:var(--bad)}
+  .fb .exp{color:#2c3a48}
+  .fb .src{display:inline-block;margin-top:8px;font-size:12px;color:#0b5d57;background:var(--accent-soft);
+    border:1px solid #cfe9e4;border-radius:99px;padding:2px 10px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{
+    font:inherit;font-size:15.5px;padding:10px 16px;border-radius:12px;cursor:pointer;
+    border:1.5px solid transparent;transition:opacity .15s;
+  }
+  .btn:active{opacity:.85}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{background:var(--accent-soft);color:#0b5d57;border-color:#cfe9e4}
+  .btn.line{background:#fff;color:#3d4a58;border-color:#dde5ec}
+  .hidden{display:none}
+  .score-big{font-size:52px;font-weight:800;color:var(--accent);text-align:center;line-height:1.2}
+  .score-sub{text-align:center;color:var(--muted);font-size:15px;margin-bottom:10px}
+  .verdict{font-size:16px;line-height:1.85;margin:10px 0 0}
+  h2.sec{font-size:16.5px;margin:0 0 12px}
+  .miss{border-top:1px dashed #e2e8ee;padding:12px 0}
+  .miss:first-of-type{border-top:none}
+  .mq{font-weight:600;font-size:16px;line-height:1.8;margin-bottom:6px}
+  .row{font-size:15px;color:#3d4a58;line-height:1.8}
+  .bad-t{color:var(--bad)}
+  .ok-t{color:var(--ok)}
+  .note{background:var(--ok-bg);border:1px solid #bfe4ca;border-radius:12px;padding:12px 14px;font-size:15.5px}
+  .exp{font-size:14.5px;color:#4a5866;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>امتحان مصطفى ١ — الهرمونات وعلاقتها بالتناسل</h1>
+    <p>٣٠ سؤال: ١٢ اختيار من متعدد + ١٢ صح/غلط + ٦ اكتب المصطلح العلمي · من سلايدات المحاضرة الأولى وامتحانات سابقة · أرقام السلايدات = ترتيب الصفحة في ملف المحاضرة</p>
+    <div class="bar-row">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="bar-num" id="barNum">0 من 0</div>
+    </div>
+  </header>
+  <div id="quizArea"></div>
+  <div id="resultArea" class="hidden"></div>
+</div>
+<script>
+const QUESTIONS = [
+  { type:"mcq", slide:2,
+    q:"الهرمونات عوامل كيميائية تُخلَّق وتُفرز من غدد متخصصة. أي وصف من التالي يطابق تعريف السلايد؟",
+    opts:["تُفرز عبر قنوات إفرازية إلى سطح الجلد أو تجويف الأمعاء","تُفرز في الدم مباشرة وتنتقل عبر الأوعية الدموية إلى الأنسجة المستهدفة","تعمل موضعيًا على الخلية التي أنتجتها فقط ولا تنتقل بالدم","تُفرز من الأعصاب فقط وتنتقل عبر السيالات العصبية"], a:1,
+    e:"السلايد: عوامل كيميائية تخلق وتفرز عن طريق غدد خاصة متخصصة بدون قنوات إفرازية، وتحمل عن طريق الأوعية الدموية مباشرة في الدم إلى الأنسجة المستهدفة." },
+
+  { type:"mcq", slide:5,
+    q:"المستقبلات الهرمونية (Hormonal Receptors) هي:",
+    opts:["إنزيمات داخل الخلية تكسر الهرمون بعد وصوله","مواقع متخصصة على غشاء خلايا العضو المستهدف، ولكل هرمون مستقبلاته الخاصة به","أجسام مضادة في الدم تمنع ارتباط الهرمون بالأنسجة","قنوات صغيرة على سطح الغدة يخرج منها الهرمون"], a:1,
+    e:"السلايد: مواقع متخصصة تقع على غشاء الخلايا للعضو المستهدف، لها قدرة عالية على الارتباط بهرمون معين، ولكل هرمون مستقبلات خاصة به." },
+
+  { type:"mcq", slide:7,
+    q:"الهرمونات تسبب زيادة نشاط التفاعلات الموجودة بالخلية، لكنها:",
+    opts:["تخلق تفاعلات جديدة تمامًا داخل الخلية","توقف كل تفاعلات الخلية","لا تخلق تفاعلات جديدة","تعمل على الحمض النووي خارج النواة فقط"], a:2,
+    e:"السلايد: تسبب زيادة نشاط التفاعلات الموجودة بالخلية لكنها لا تخلق تفاعلات جديدة." },
+
+  { type:"mcq", slide:9,
+    q:"الهرمونات الستيرويدية (Steroids) تتكون من ستيرويدات أساسها … ومن أمثلتها …",
+    opts:["الأحماض الأمينية — هرمون البرولاكتين","الببتيدات — هرمونات الهيبوثالامس","الكوليسترول — هرمونات الغدد الجنسية","البروتينات السكرية — الهرمونات المنشطة للغدد الجنسية"], a:2,
+    e:"السلايد: الستيرويدية تتكون من ستيرويدات أساسها الكوليسترول، ومن أمثلتها هرمونات الغدد الجنسية." },
+
+  { type:"mcq", slide:14, exam:true,
+    q:"الهرمون الذي يُعد الرئيسي في إتمام العمليات التناسلية في إناث الأبقار، ويُفرز من الهيبوثالامس بشكل نبضي (Pulsatile):",
+    opts:["Prolactin","Oxytocin","Melatonin","GnRH"], a:3,
+    e:"السلايد: GnRH يُفرز بإطلاق نبضي، ويؤثر على الخلايا القاعدية (Basophiles) في الفص الأمامي، ويُستخدم في صورة صناعية في تقنيات التكاثر. (سؤال من امتحان سابق)" },
+
+  { type:"mcq", slide:15,
+    q:"عامل تثبيط البرولاكتين (PIF) المفرز من الهيبوثالامس:",
+    opts:["يزيد إفرازه قبل الولادة، فتزيد البرولاكتين ويبدأ إدرار اللبن","يُفرز من الفص الخلفي ويثبط الأوكسيتوسين","يقل إفرازه قبل الولادة، فتزيد البرولاكتين ويبدأ إدرار اللبن","يُفرز من الجسم الأصفر ويوقف الحمل"], a:2,
+    e:"السلايد: PIF يُفرز تحت تأثير منعكس عصبي، ويقل قبل الولادة لزيادة البرولاكتين ثم بداية إدرار اللبن." },
+
+  { type:"mcq", slide:16,
+    q:"الأوكسيتوسين هرمون ببتيدي من ٩ أحماض أمينية، ويُفرز تحت تأثير منعكس عصبي من:",
+    opts:["الفص الأمامي للغدة النخامية","الجسم الأصفر فقط","المشيمة في أواخر الحمل فقط","الفص الخلفي للغدة النخامية"], a:3,
+    e:"السلايد: يُفرز تحت تأثير منعكس عصبي من الفص الخلفي، ويُخلَّق في النوى فوق البصرية والبارافنتريكولار وفي الجسم الأصفر، ووظائفه: نقل الحيوانات المنوية والبويضات، والانقباض العضلي أثناء الولادة، والتبويض وإدرار اللبن." },
+
+  { type:"mcq", slide:19,
+    q:"الإفراز الانفجاري (Surge) لهرمون LH يحدث تحت تأثير:",
+    opts:["التغذية الراجعة السالبة للبروجستيرون أثناء الحمل","التغذية الراجعة الموجبة للإستراديول (E2) بمستوى يزيد نحو ١٠٠ ضعف، ١٠–٢٠ ساعة قبل التبويض","الإفراز النبضي لـ GnRH وحده","هرمون البرولاكتين من الفص الأمامي"], a:1,
+    e:"السلايد: الإفراز الانفجاري لـ LH يحدث تحت تأثير التغذية الراجعة الموجبة للإستراديول، بمستوى ١٠٠ ضعف، ١٠–٢٠ ساعة قبل التبويض." },
+
+  { type:"mcq", slide:21,
+    q:"البرولاكتين يشارك في تكوين الجسم الأصفر في:",
+    opts:["الأغنام والفئران والأرانب، وليس في الأبقار","الأبقار فقط","كل حيوانات المزرعة بلا استثناء","الفرس فقط"], a:0,
+    e:"السلايد: البرولاكتين هرمون ببتيدي، له دور في سلوك الأم، وفي تكوين الجسم الأصفر في الأغنام والفئران والأرانب وليس في الأبقار، وفي بداية إدرار اللبن." },
+
+  { type:"mcq", slide:29, exam:true,
+    q:"هرمون ببتيدي يُفرز من خلايا سيرتولي في الخصية والخلايا الحبيبية في المبيض، وله تأثير مثبط على FSH و LH:",
+    opts:["Relaxin","PMSG","Lactogen","Inhibin"], a:3,
+    e:"السلايد: الإنهيبين ببتيدي، يُفرز من خلايا سيرتولي في الخصية والحبيبية في المبيض، وله تغذية راجعة سالبة على FSH و LH. (سؤال من امتحان سابق)" },
+
+  { type:"mcq", slide:32, exam:true,
+    q:"هرمون يوجد في سيرم الفرس الحامل، يبدأ عند اليوم ٢٠ ويستمر من شهر إلى ٦ أشهر، ويعمل مثل FSH ويكوّن جسمًا أصفر إضافيًا:",
+    opts:["PMSG","HCG","PGF2α","Prolactin"], a:0,
+    e:"السلايد: PMSG يُفرز في سيرم الفرس الحامل من اليوم ٢٠ حتى ١–٦ أشهر، يشبه FSH، ويكوّن جسمًا أصفر إضافيًا ويحافظ على الحمل. (سؤال من امتحان سابق)" },
+
+  { type:"mcq", slide:33, exam:true,
+    q:"هرمون يوجد في بول السيدات الحوامل، يُفرز عند اليوم الثامن من الحمل، ويشبه LH في تركيبه وتأثيره:",
+    opts:["HCG","PMSG","FSH","Relaxin"], a:0,
+    e:"السلايد: HCG هرمون جلوكوبروتيني، يُفرز عند ٨ أيام من الحمل، يشبه LH، ويحافظ على الجسم الأصفر أثناء الحمل. (سؤال من امتحان سابق)" },
+
+  { type:"tf", slide:3,
+    q:"الغدد الصماء لها قنوات إفرازية خاصة تنقل إفرازاتها إلى الأعضاء المستهدفة.",
+    opts:["صح","غلط"], a:1,
+    e:"السلايد: ليس لهذه الغدد قنوات خاصة لنقل إفرازاتها؛ تنتقل إفرازاتها عن طريق الدم مباشرة إلى العضو الذي تؤثر عليه." },
+
+  { type:"tf", slide:6,
+    q:"تأثير الهرمون تخصصي على الأنسجة التي تحتوي على مستقبلات الهرمون نفسه، ولذلك فلكل هرمون عضو مستهدف.",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: الخصيصة الأولى من الخصائص العامة: لها تأثير تخصصي على الأنسجة التي تحتوي على مستقبلات الهرمون نفسه، فلكل هرمون عضو مستهدف." },
+
+  { type:"tf", slide:7,
+    q:"معدلات إفراز الهرمونات ثابتة لا تتغير داخل اليوم الواحد.",
+    opts:["صح","غلط"], a:1,
+    e:"السلايد: تختلف معدلات إفرازها بدرجة كبيرة داخل اليوم الواحد والموسم الواحد والسنة الواحدة." },
+
+  { type:"tf", slide:14, exam:true,
+    q:"العلاقة بين إفراز GnRH والهرمونات الجانودوتروفية علاقة استرجاعية سالبة.",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: GnRH ينبه الفص الأمامي، والهرمونات الجانودوتروفية (FSH و LH) ترجع بتغذية راجعة سالبة على الفص الأمامي وعلى GnRH. (سؤال من امتحان سابق)" },
+
+  { type:"tf", slide:19, exam:true,
+    q:"العلاقة بين إفراز GnRH وهرمون الإستروجين علاقة استرجاعية موجبة في وقت ذروة الإستروجين.",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: الإفراز الانفجاري لـ LH يحدث تحت التغذية الراجعة الموجبة للإستراديول قبل التبويض بـ ١٠–٢٠ ساعة. (سؤال من امتحان سابق)" },
+
+  { type:"tf", slide:18,
+    q:"هرمون FSH له تأثير تغذية راجعة سالبة على الفص الأمامي للنخامية.",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: من وظائف FSH أنه له تأثير تغذية راجعة سالبة على الفص الأمامي." },
+
+  { type:"tf", slide:20, exam:true,
+    q:"زيادة هرمون ICSH تؤثر بشكل إيجابي على الخلايا البينية لإنتاج هرمون التستوستيرون.",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: في الذكر يعمل LH كهرمون منبه للخلايا البينية (ICSH) فينبه إنتاج التستوستيرون وتكوين الحيوانات المنوية. (سؤال من امتحان سابق)" },
+
+  { type:"tf", slide:24, exam:true,
+    q:"الإستروجين يقلل حساسية الخلايا الحبيبية لهرمون FSH.",
+    opts:["صح","غلط"], a:1,
+    e:"السلايد: الإستروجين يزيد حساسية الخلايا الحبيبية لـ FSH؛ التقليل من تأثير البروجستاجين. (سؤال من امتحان سابق)" },
+
+  { type:"tf", slide:26,
+    q:"البروجستاجين له تأثير مضاد للإستروجين في تقليل حساسية الرحم للأوكسيتوسين أثناء الحمل.",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: للبروجستاجين تأثير مضاد للإستروجين في تقليل حساسية الرحم للأوكسيتوسين أثناء الحمل، وتقليل حساسية الخلايا الحبيبية لـ FSH." },
+
+  { type:"tf", slide:31,
+    q:"بروتينات التروفوبلاست تحفز PGF2α على إضمحلال الجسم الأصفر.",
+    opts:["صح","غلط"], a:1,
+    e:"السلايد: تُفرز من البلاستوسيست من الأسبوع الثاني حتى الانغراس، وتثبط PGF2α وتمنع إضمحلال الجسم الأصفر." },
+
+  { type:"tf", slide:28,
+    q:"الريلاكسين يُفرز من الجسم الأصفر في أواخر الحمل، ويعمل على ارتخاء الرحم وعنق الرحم والمهبل والحوض استعدادًا للولادة.",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: الريلاكسين يُفرز من الجسم الأصفر في أواخر الحمل، ووظيفته ارتخاء الرحم وعنق الرحم والمهبل والحوض للمساعدة في الولادة." },
+
+  { type:"tf", slide:23,
+    q:"الإندومورفينات (الأفيونات الداخلية) تحفز إفراز LH والبرولاكتين.",
+    opts:["صح","غلط"], a:1,
+    e:"السلايد: الإندومورفينات أفيونات داخلية تثبط إفراز LH والبرولاكتين." },
+
+  { type:"term", slide:33, exam:true,
+    q:"هرمون يوجد في بول السيدات الحوامل، ويشابه في تركيبه وتأثيره هرمون LH.",
+    accept:["HCG","hcg","هرمون HCG","هرمون المشيمة التناسلي","جونادوتروبين مشيمي بشري","الجونادوتروبين المشيمي البشري","chorionic gonadotropin","human chorionic gonadotropin"],
+    e:"السلايد: HCG هرمون جلوكوبروتيني، يُفرز عند ٨ أيام من الحمل، يشبه LH، ويحافظ على الجسم الأصفر أثناء الحمل. (سؤال من امتحان سابق)" },
+
+  { type:"term", slide:32, exam:true,
+    q:"هرمون يوجد في سيرم الفرس الحامل، ويشابه FSH في تركيبته وتأثيره.",
+    accept:["PMSG","pmsg","هرمون الفرس الحامل","جونادوتروبين سيرم الفرس الحامل","pregnant mare serum gonadotrophin","pregnant mare serum gonadotropin"],
+    e:"السلايد: PMSG يُفرز في سيرم الفرس الحامل من اليوم ٢٠ حتى ١–٦ أشهر، يشبه FSH، ويكوّن جسمًا أصفر إضافيًا ويحافظ على الحمل. (سؤال من امتحان سابق)" },
+
+  { type:"term", slide:30, exam:true,
+    q:"هرمون يُفرز من الرحم، ويسبب إضمحلال الجسم الأصفر عن طريق احتلال مستقبلات هرمون LH.",
+    accept:["PGF2α","PGF2a","PGF2","PGF 2 alpha","بروستاجلاندين","البروستاجلاندين","البروستجلاندين","البروستاجلاندين F2 الفا","PGF","prostaglandin","prostaglandin f2 alpha"],
+    e:"السلايد: PGF2α يُفرز من الرحم في الإناث وموجود في البلازما المنوية للذكور، ويُسبب إضمحلال الجسم الأصفر باحتلال مستقبلات LH، ويُستخدم في تنظيم الشبق. (سؤال من امتحان سابق)" },
+
+  { type:"term", slide:28, exam:true,
+    q:"هرمون يُفرز من الجسم الأصفر والمشيمة والرحم في الحوامل، وله تأثير على تمدد الرحم والمهبل عند الولادة.",
+    accept:["Relaxin","relaxin","ريلاكسين","الريلاكسين"],
+    e:"السلايد: الريلاكسين يُفرز من الجسم الأصفر في أواخر الحمل، ويعمل على ارتخاء الرحم وعنق الرحم والمهبل والحوض. (سؤال من امتحان سابق)" },
+
+  { type:"term", slide:18, exam:true,
+    q:"هرمون ينبه نمو وتطور الحويصلات المبيضية، ويساهم في تنشيط تكوين الحيوانات المنوية.",
+    accept:["FSH","fsh","هرمون منشط الحويصلات","الهرمون المنبه للحويصلات","follicle stimulating hormone","هرمون منبه للحويصلات","هرمون الحويصلات","منشط الحويصلات"],
+    e:"السلايد: FSH ينبه نمو الحويصلات المبيضية في الأنثى، ونمو الأنابيب المنوية وتكوين الحيوانات المنوية في الذكر، وله تغذية راجعة سالبة. (سؤال من امتحان سابق)" },
+
+  { type:"term", slide:21, exam:true,
+    q:"هرمون يُفرز من الفص الأمامي للغدة النخامية، ويؤثر على نمو وتطور الغدد اللبنية وبداية إنتاج اللبن.",
+    accept:["Prolactin","prolactin","برولاكتين","البرولاكتين","هرمون الحليب"],
+    e:"السلايد: البرولاكتين هرمون ببتيدي، له دور في سلوك الأم وتكوين الجسم الأصفر في الأغنام والفئران والأرانب (وليس الأبقار)، وفي بداية إدرار اللبن. (سؤال من امتحان سابق)" }
+];
+
+const TOTAL = QUESTIONS.length;
+const quizArea = document.getElementById("quizArea");
+const resultArea = document.getElementById("resultArea");
+const bar = document.getElementById("bar");
+const barNum = document.getElementById("barNum");
+
+let queue = QUESTIONS.slice();
+let pos = 0;
+let answered = 0;
+let log = [];
+let locked = false;
+
+function updateBar(){
+  const pct = answered === 0 ? 0 : (answered / queue.length) * 100;
+  bar.style.width = pct + "%";
+  barNum.textContent = answered + " من " + queue.length;
+}
+
+function chipText(q){
+  if(q.type === "tf") return "صح / غلط";
+  if(q.type === "term") return "اكتب المصطلح العلمي";
+  return "اختيار من متعدد";
+}
+
+function answerLabel(q){
+  return q.type === "term" ? q.accept[0] : q.opts[q.a];
+}
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderQuestion(){
+  const q = queue[pos];
+  locked = false;
+  let body = "";
+
+  if(q.type === "term"){
+    body =
+      '<div class="termbox">' +
+        '<input class="answer" id="answerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب المصطلح بالعربي أو الإنجليزي">' +
+        '<div class="hint">كلمة أو كلمتين — يقبل العربي والإنجليزي والاختصارات (زي FSH أو PMSG).</div>' +
+        '<div class="actions">' +
+          '<button class="btn primary" id="checkBtn">تأكيد الإجابة</button>' +
+          '<button class="btn line" id="dunnoBtn">مش عارف</button>' +
+        '</div>' +
+      '</div>';
+  } else {
+    const optsHtml = q.opts.map(function(o,i){
+      const k = q.type === "tf" ? (i === 0 ? "✓" : "✗") : String(i+1);
+      return '<button class="opt" data-i="'+i+'"><span class="k">'+k+'</span><span class="t">'+esc(o)+'</span></button>';
+    }).join("");
+    body = '<div class="opts" id="opts">' + optsHtml + '</div>';
+  }
+
+  quizArea.innerHTML =
+    '<div class="card">' +
+      '<div class="chips">' +
+        '<span class="chip">سؤال ' + (pos+1) + ' من ' + queue.length + '</span>' +
+        '<span class="chip">' + chipText(q) + '</span>' +
+        '<span class="chip slide">سلايد ' + q.slide + '</span>' +
+        (q.exam ? '<span class="chip exam">من امتحان سابق</span>' : '') +
+      '</div>' +
+      '<div class="qtext">' + esc(q.q) + '</div>' +
+      body +
+      '<div id="fbWrap"></div>' +
+    '</div>';
+
+  if(q.type === "term"){
+    const inp = document.getElementById("answerInput");
+    document.getElementById("checkBtn").addEventListener("click", function(){ checkTerm(false); });
+    document.getElementById("dunnoBtn").addEventListener("click", function(){ checkTerm(true); });
+    inp.addEventListener("keydown", function(ev){
+      if(ev.key === "Enter"){ ev.preventDefault(); checkTerm(false); }
+    });
+    inp.focus();
+  } else {
+    document.getElementById("opts").addEventListener("click", function(ev){
+      const btn = ev.target.closest(".opt");
+      if(!btn || locked) return;
+      choose(parseInt(btn.dataset.i, 10));
+    });
+  }
+  updateBar();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function normalize(s){
+  return String(s == null ? "" : s)
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g,"")
+    .replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627")
+    .replace(/\u0649/g,"\u064A")
+    .replace(/\u0629/g,"\u0647")
+    .replace(/[\u03B1\u03AC]/g,"a")
+    .replace(/[^\u0621-\u064Aa-z0-9]/g,"");
+}
+
+function stripAl(s){
+  return s.indexOf("\u0627\u0644") === 0 ? s.slice(2) : s;
+}
+
+function termCorrect(q, input){
+  const u = normalize(input);
+  if(!u) return false;
+  for(let i=0;i<q.accept.length;i++){
+    const c = normalize(q.accept[i]);
+    if(!c) continue;
+    if(u === c || stripAl(u) === stripAl(c)) return true;
+  }
+  return false;
+}
+
+function finish(correct, given){
+  const q = queue[pos];
+  const fb = document.createElement("div");
+  fb.className = "fb " + (correct ? "ok" : "no");
+  let head;
+  if(correct) head = "صح ✔";
+  else if(q.type === "term") head = "مش صح ✘ — الإجابة: " + esc(answerLabel(q));
+  else head = "غلط ✘ — الصح: " + esc(answerLabel(q));
+  fb.innerHTML =
+    '<div class="head">' + head + '</div>' +
+    '<div class="exp">' + esc(q.e) + '</div>' +
+    '<span class="src">من سلايد ' + q.slide + '</span>';
+  const wrap = document.getElementById("fbWrap");
+  wrap.innerHTML = "";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const next = document.createElement("button");
+  next.className = "btn primary";
+  const last = (pos === queue.length - 1);
+  next.textContent = last ? "شوف النتيجة" : "السؤال اللي بعده";
+  next.addEventListener("click", function(){
+    if(last){ showResult(); }
+    else { pos++; renderQuestion(); }
+  });
+  actions.appendChild(next);
+  wrap.appendChild(actions);
+
+  log.push({ q:q, given:given, correct:correct });
+  answered++;
+  updateBar();
+  next.focus();
+}
+
+function choose(i){
+  if(locked) return;
+  locked = true;
+  const q = queue[pos];
+  const correct = (i === q.a);
+  const btns = Array.prototype.slice.call(document.querySelectorAll("#opts .opt"));
+  btns.forEach(function(b,idx){
+    b.disabled = true;
+    if(idx === q.a) b.classList.add("correct");
+    if(idx === i && !correct) b.classList.add("wrong");
+    if(idx === i) b.classList.add("chosen");
+  });
+  finish(correct, q.opts[i]);
+}
+
+function checkTerm(skip){
+  if(locked) return;
+  locked = true;
+  const q = queue[pos];
+  const inp = document.getElementById("answerInput");
+  const typed = inp.value.trim();
+  document.getElementById("checkBtn").disabled = true;
+  document.getElementById("dunnoBtn").disabled = true;
+  inp.disabled = true;
+  if(skip){
+    inp.value = "";
+    finish(false, "");
+  } else {
+    finish(termCorrect(q, typed), typed);
+  }
+}
+
+function pct(){
+  if(!log.length) return 0;
+  const right = log.filter(function(x){return x.correct;}).length;
+  return Math.round((right / log.length) * 100);
+}
+
+function verdict(p){
+  if(p >= 90) return "ممتاز — الهرمونات ووظايفها قعدت في دماغك. اقفل المحاضرة دي وروح للي بعدها.";
+  if(p >= 75) return "كويس. الأخطاء اللي تحت هي اللي تستاهل دقيقة مراجعة، مش المحاضرة كلها.";
+  if(p >= 50) return "نص ونص. راجع سلايدات الهرمونات اللي تحت، وبعدها أعد الأخطاء بس.";
+  return "المحاضرة لسه محتاجة لفة تانية — خصوصًا المصطلحات اللي مكتوبة تحت. اقرا السلايدات وبعدين أعد الامتحان.";
+}
+
+function showResult(){
+  const right = log.filter(function(x){return x.correct;}).length;
+  const p = pct();
+  const wrong = log.filter(function(x){return !x.correct;});
+
+  let missHtml;
+  if(wrong.length === 0){
+    missHtml = '<div class="note">مفيش أخطاء خالص — ' + log.length + ' من ' + log.length + '. 👌</div>';
+  } else {
+    missHtml = wrong.map(function(x){
+      const mine = x.given ? x.given : "(مش عارف)";
+      return '<div class="miss">' +
+        '<div class="mq">' + esc(x.q.q) + '</div>' +
+        '<div class="row">إجابتك: <b class="bad-t">' + esc(mine) + '</b></div>' +
+        '<div class="row">الصح: <b class="ok-t">' + esc(answerLabel(x.q)) + '</b></div>' +
+        '<div class="exp">' + esc(x.q.e) + ' <span class="chip slide">سلايد ' + x.q.slide + '</span></div>' +
+      '</div>';
+    }).join("");
+  }
+
+  quizArea.innerHTML = "";
+  resultArea.classList.remove("hidden");
+  resultArea.innerHTML =
+    '<div class="card">' +
+      '<div class="score-big">' + p + '%</div>' +
+      '<div class="score-sub">' + right + ' صح من ' + log.length + ' سؤال</div>' +
+      '<p class="verdict">' + verdict(p) + '</p>' +
+      '<div class="actions">' +
+        '<button class="btn primary" id="again">أعد من الأول</button>' +
+        (wrong.length ? '<button class="btn ghost" id="redoWrong">اختبرني في الأخطاء بس (' + wrong.length + ')</button>' : '') +
+        '<button class="btn line" id="jumpMiss">انزل لسكشن «الأخطاء بس»</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card" id="missSection">' +
+      '<h2 class="sec">الأخطاء بس (' + wrong.length + ')</h2>' +
+      missHtml +
+    '</div>';
+
+  document.getElementById("again").addEventListener("click", function(){ start(QUESTIONS.slice()); });
+  const rw = document.getElementById("redoWrong");
+  if(rw) rw.addEventListener("click", function(){
+    start(wrong.map(function(x){return x.q;}));
+  });
+  document.getElementById("jumpMiss").addEventListener("click", function(){
+    document.getElementById("missSection").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function start(list){
+  queue = list;
+  pos = 0;
+  answered = 0;
+  log = [];
+  resultArea.classList.add("hidden");
+  resultArea.innerHTML = "";
+  renderQuestion();
+}
+
+start(QUESTIONS.slice());
+</script>
+</body>
+</html>
