@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان الريس ١ — فسيولوجيا التناسل في الذكور</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#15202b; --muted:#5d6b7a;
+    --accent:#0f766e; --accent-soft:#e6f4f1;
+    --ok:#137a3f; --ok-bg:#e7f6ec; --bad:#b42318; --bad-bg:#fdecea;
+    --line:#e2e8ee;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", "Arial", system-ui, sans-serif;
+    font-size:17px; line-height:1.85;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+  header.top{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;margin-bottom:12px;
+  }
+  header.top h1{font-size:19px;margin:0 0 4px;line-height:1.5}
+  header.top p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .bar{flex:1;height:9px;background:#e8edf2;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s ease}
+  .bar-num{font-size:13px;color:var(--muted);min-width:56px;text-align:left;font-variant-numeric:tabular-nums}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px;margin-bottom:12px;
+  }
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{
+    font-size:12px;padding:3px 10px;border-radius:99px;background:#eef2f6;color:#3d4a58;
+    border:1px solid #e1e8ef;
+  }
+  .chip.slide{background:var(--accent-soft);color:#0b5d57;border-color:#cfe9e4}
+  .qtext{font-size:18.5px;font-weight:600;line-height:1.9;margin:2px 0 14px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+    background:#fbfcfd;border:1.5px solid #dde5ec;border-radius:12px;
+    padding:11px 13px;font:inherit;color:inherit;cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .k{
+    flex:0 0 26px;height:26px;border-radius:50%;background:#eef2f6;color:#41505f;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:2px;
+  }
+  .opt .t{flex:1;font-size:16.5px;line-height:1.75}
+  .opt.chosen{border-color:#8ea4b6;background:#f2f6fa}
+  .opt.correct{border-color:#9ed3b0;background:var(--ok-bg)}
+  .opt.correct .k{background:#bfe4ca;color:#0d5c30}
+  .opt.wrong{border-color:#f0b3ad;background:var(--bad-bg)}
+  .opt.wrong .k{background:#f6c9c4;color:#8f1d14}
+  .opt:disabled{cursor:default}
+  .fb{
+    margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.8;
+    border:1px solid;
+  }
+  .fb.ok{background:var(--ok-bg);border-color:#b9e0c6;color:#0c5330}
+  .fb.no{background:var(--bad-bg);border-color:#f2c1bb;color:#8a1c12}
+  .fb .head{font-weight:700;margin-bottom:2px}
+  .fb .exp{color:#23303c;font-weight:400}
+  .fb .src{display:inline-block;margin-top:6px;font-size:12.5px;color:#4b5a68;background:#ffffff9c;border:1px solid #d9e2ea;border-radius:99px;padding:2px 9px}
+  .btn{
+    display:block;width:100%;border:0;border-radius:12px;padding:13px 16px;
+    font:inherit;font-weight:700;cursor:pointer;
+  }
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid #cfe9e4}
+  .btn.line{background:#fff;color:#3d4a58;border:1.5px solid #dde5ec}
+  .actions{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .score-big{font-size:44px;font-weight:800;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+  .score-sub{color:var(--muted);font-size:14.5px;margin-top:2px}
+  .verdict{font-size:16px;margin:10px 0 0;line-height:1.85}
+  h2.sec{font-size:17px;margin:18px 0 8px}
+  .miss{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px;background:#fff}
+  .miss .mq{font-weight:600;line-height:1.8;margin-bottom:6px}
+  .miss .row{font-size:14.5px;line-height:1.8;color:#33404d}
+  .miss .row b{font-weight:700}
+  .miss .bad-t{color:var(--bad)}
+  .miss .ok-t{color:var(--ok)}
+  .miss .exp{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.8}
+  .hidden{display:none !important}
+  .foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:16px;line-height:1.8}
+  .note{background:#fff8e6;border:1px solid #f2e0b0;color:#6b5312;border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>امتحان: فسيولوجيا التناسل في ذكور المجترات — العرض الأول</h1>
+    <p>د. محمد صلاح الريس · ٢٧ سلايد · ٢٥ سؤال: ١٢ صح/غلط + ١٣ اختيار من متعدد</p>
+    <div class="bar-row">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="bar-num" id="barNum">0 من 25</div>
+    </div>
+  </header>
+
+  <div id="quizArea"></div>
+
+  <div id="resultArea" class="hidden"></div>
+
+  <div class="foot">كل الأسئلة والإجابات من سلايدات المحاضرة نفسها — رقم السلايد مكتوب مع كل إجابة.</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { type:"tf", slide:6,
+    q:"تتمايز الخصية في المنطقة النخاعية (Medulla) بينما يتمايز المبيض في المنطقة القشرية (Cortex).",
+    opts:["صح","غلط"], a:0,
+    e:"ملاحظة السلايد: تكوين الحيامن يكون في لبّ الخصية (النخاع)، وفي المبيض يكون في القشرة." },
+
+  { type:"mcq", slide:3,
+    q:"أي مما يلي يُعد من الأعضاء الأساسية في الجهاز التناسلي الذكري؟",
+    opts:["البربخ","الخصيتان","الوعاء الناقل","الحويصلات المنوية"], a:1,
+    e:"الأعضاء الأساسية هي الخصيتان؛ البربخ والوعاء الناقل والحبل المنوي والإحليل أعضاء جنس ثانوية، والغدد (كوبر والبروستاتا والحويصلات) غدد إضافية." },
+
+  { type:"tf", slide:6,
+    q:"قناة وولف (Wolffian Duct) تتطور في الأنثى وتتراجع في الذكر.",
+    opts:["صح","غلط"], a:1,
+    e:"العكس: وولف تتطور في الذكر وتتراجع قناة مولر، بفعل التستوستيرون من خلايا ليدج وهرمون تثبيط مولر." },
+
+  { type:"mcq", slide:17,
+    q:"أي طبقة في كيس الصفن هي المسؤولة عن التنظيم الحراري؟",
+    opts:["طبقة اللفافة (scrotal fascia)","الرداء الغمدي (tunica vaginalis)","الطبقة العضلية (tunica dartos muscularis)","العضلة المشمّرة الخارجية (external cremaster)"], a:2,
+    e:"التنظيم الحراري يتم بواسطة tunica dartos المكوّنة من ألياف مطاطة وعضلات غير إرادية في طبقتين: خارجية ملاصقة للجلد وداخلية سميكة." },
+
+  { type:"tf", slide:7,
+    q:"الخلايا الجرثومية الأولية (PGCs) تنشأ داخل الغدة التناسلية نفسها.",
+    opts:["صح","غلط"], a:1,
+    e:"السلايد: لا تنشأ في الغدة التناسلية، بل تهاجر إليها من كيس المح (Yolk Sac)." },
+
+  { type:"mcq", slide:6,
+    q:"أي هرمون تفرزه خلايا ليدج (Leydig Cells) وما وظيفته؟",
+    opts:["هرمون تثبيط مولر — تثبيط قناة مولر","FSH — تكوين الحيوانات المنوية","التستوستيرون — تمايز الأعضاء الذكرية الظاهرة","الأوكسيتوسن — القذف"], a:2,
+    e:"السلايد: الهرمونات الذكرية (Androgens) تفرزها خلايا ليدج وأهمها التستوستيرون، وتقوم بتمايز الأعضاء الذكرية الظاهرة." },
+
+  { type:"tf", slide:7,
+    q:"البروستاتا تنشأ عن تبرعم من الإحليل البروستاتي، أي أنها تنحدر من الأديم الداخلي (Endoderm).",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: البروستاتا تتكون عن تبرعم من الإحليل البروستاتي، أي أنها تنحدر من الأديم الداخلي (Endoderm) — بخلاف الحويصل المنوي الذي ينتج من تبرعم في نهاية قناة وولف." },
+
+  { type:"mcq", slide:22,
+    q:"الغدة الحويصلية في الحصان تكون:",
+    opts:["غدة مفصوصة مندمجة تفصلها حواجز عضلية قوية","غدتين كرويتين أسفل الإحليل","حويصلية حقيقية من حويصلات غدية كمثرية الشكل","مجموعة 12–15 قناة صادرة"], a:2,
+    e:"في الثور زوج من الغدد المندمجة المفضّصة (Lobulated) بحواجز عضلية قوية، أما في الحصان فحويصلية حقيقية تتكون من حويصلات غدية كمثرية الشكل (Large pyriform glandular sac)." },
+
+  { type:"tf", slide:15,
+    q:"قطر الأنابيب المنوية في خصية الثور البالغ رقم ثابت لا يتأثر بالعمر ولا بالسلالة.",
+    opts:["صح","غلط"], a:1,
+    e:"القطر يتأثر بالعمر والنضج الجنسي، والسلالة (متوسط الهولشتاين يصل 228 ميكرومتر)، والموسم والنشاط الهرموني؛ المدى العام 180–300 ميكرومتر." },
+
+  { type:"mcq", slide:23,
+    q:"ما نسبة إفراز البروستاتا من حجم السائل المنوي؟",
+    opts:["حوالي 50%","20–30%","5–10%","60–70%"], a:1,
+    e:"السلايد: إفرازات البروستاتا تشكل حوالي 20–30% من حجم السائل المنوي، بينما الحويصلات المنوية حوالي 50% من القذفة في الثور." },
+
+  { type:"tf", slide:17,
+    q:"كيس الصفن يحفظ درجة حرارة الخصية أعلى من درجة حرارة الجسم بحوالي 4 درجات مئوية.",
+    opts:["صح","غلط"], a:1,
+    e:"السلايد: يحفظها أقل من درجة حرارة الجسم بحوالي 4 درجات، وهي الدرجة المناسبة لإنتاج الحيوانات المنوية." },
+
+  { type:"mcq", slide:24,
+    q:"كم قناة إفرازية تفتح بها كل غدة من غدتي كوبر، وما طولها؟",
+    opts:["قناتان طول كل منهما 5 سم","12–15 قناة صادرة","ثلاث قنوات قصيرة","قناة واحدة طولها 2–3 سم"], a:3,
+    e:"السلايد: تتحد الإفرازات لكل غدة من غدتي كوبر في قناة واحدة طولها 2–3 سم، وتفتح قناتا الغدتين عند حافة المنطقة المخاطية لقناة مجرى البول." },
+
+  { type:"tf", slide:19,
+    q:"نسبة الحيوانات المنوية المخزنة في رأس البربخ (35%) أكبر من نسبتها في ذيل البربخ (45%).",
+    opts:["صح","غلط"], a:1,
+    e:"التوزيع في السلايد: 35% في الرأس، 20% في الجسم، 45% في الذيل — إذن أكبر نسبة في الذيل." },
+
+  { type:"mcq", slide:19,
+    q:"أي مادة يفرزها البربخ لتُستخدم كمصدر طاقة للحيوانات المنوية داخل الجهاز التناسلي للأنثى؟",
+    opts:["الفركتوز","GPC (جليسريل فوسفوريل كولين)","حمض الستريك","الأرجوثيونين"], a:1,
+    e:"من وظائف البربخ: إفراز مادة GPC التي تُستخدم كمصدر للطاقة للحيوانات المنوية داخل الجهاز التناسلي للأنثى." },
+
+  { type:"tf", slide:20,
+    q:"الوعاء الناقل يخزن الحيوانات المنوية تخزينًا جزئيًا لمدة لا تزيد عن 72 ساعة.",
+    opts:["صح","غلط"], a:0,
+    e:"من وظائف الوعاء الناقل: التخزين الجزئي للحيوانات المنوية لمدة لا تزيد عن 72 ساعة، مع النقل والتغذية." },
+
+  { type:"mcq", slide:19,
+    q:"مادة بروتينية يفرزها البربخ تغطي الحيوانات المنوية وتكسبها شحنات سالبة تمنع تلزنها (Agglutination):",
+    opts:["Ergothionine","Inositol","Apolipoprotein J (الكوليسترين)","Sorbitol"], a:2,
+    e:"السلايد: حماية الحيامن بإفراز مادة بروتينية (الكوليسترين، ويُعرف أيضًا باسم Apolipoprotein J) تكسبها شحنات سالبة تمنع التلزن." },
+
+  { type:"tf", slide:23,
+    q:"إفراز البروستاتا يميل إلى القلوية بدرجة pH حوالي 7.5.",
+    opts:["صح","غلط"], a:1,
+    e:"السلايد: الإفراز يميل إلى الحموضة، ودرجة الـ pH تبلغ حوالي 6.5." },
+
+  { type:"mcq", slide:20,
+    q:"ما الهرمون الذي ينبه التقلصات العضلية لجدار الوعاء الناقل أثناء القذف؟",
+    opts:["التستوستيرون من خلايا ليدج","الأوكسيتوسن من الفص الخلفي للغدة النخامية","هرمون تثبيط مولر من خلايا سيرتولي","FSH من الفص الأمامي للغدة النخامية"], a:1,
+    e:"السلايد: النقل يتم بتقلصات عضلية لجدار الوعاء الناقل تنبّهها الأعصاب وهرمون الأوكسيتوسن المفرز من الفص الخلفي للغدة النخامية." },
+
+  { type:"tf", slide:22,
+    q:"إفرازات الحويصلات المنوية تمثل حوالي 50% من حجم القذفة في الثور والحصان.",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: إفرازات الغدد الحويصلية تكون حوالي 50% من حجم القذفة في الثور والحصان." },
+
+  { type:"mcq", slide:22,
+    q:"ما درجة pH إفرازات الحويصلات المنوية؟",
+    opts:["بين 7.4 و7.8","حوالي 4.0","بين 5.7 و6.2","حوالي 8.5"], a:2,
+    e:"السلايد: يتراوح درجة الـ pH لإفرازات الحويصلات المنوية بين 5.7 و6.2، وهو سائل غروي براق أصفر اللون لاحتوائه على الفلافين." },
+
+  { type:"tf", slide:24,
+    q:"الغدة البصلية الإحليلية كبيرة في الخنزير وتساهم بالمكون الهلامي المميز لمني الخنزير.",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: الغدة البصلية الإحليلية (Bulbourethral gland) كبيرة في الخنزير وتساهم بالمكون الهلامي المميز لمني الخنزير." },
+
+  { type:"mcq", slide:25,
+    q:"يتكون القضيب من ثلاثة أجزاء مميزة هي:",
+    opts:["الجذر والجسم والغمد","الرأس والجسم والذيل","الجذر والجسم والحشفة (glans penis)","البصلة والقميص الأبيض والحشفة"], a:2,
+    e:"السلايد: ثلاثة أجزاء مميزة هي الجذر (Root) والجسم (Body) والجزء الذي ينتهي بالحشفة القضيبية (glans penis)." },
+
+  { type:"tf", slide:25,
+    q:"طول القضيب غير المنتصب يساوي نصف طوله في حالة الانتصاب بسبب الانحناء السيني (Sigmoid flexure).",
+    opts:["صح","غلط"], a:0,
+    e:"السلايد: أكبر جزء من جسم القضيب يتخذ شكل حرف S ويسمى الانحناء السيني، حتى أن طول القضيب غير منتصب يساوي نصف طوله في الانتصاب." },
+
+  { type:"mcq", slide:8,
+    q:"أي مصدر خلوي من المصادر الثلاثة لتكوين الخصية الجنينية يعطي خلايا سيرتولي؟",
+    opts:["خلايا الميزودرم","الطلائية السيلومية (Coelomic Epithelium)","الخلايا الجرثومية الأولية (PGCs)","الأديم الداخلي (Endoderm)"], a:1,
+    e:"السلايد: خلايا الطبقة السيلومية تتحول إلى خلايا ميزونشيمية تهاجر للخصية الجنينية وتعطي خلايا متخصصة مثل سيرتولي والملحقات؛ الميزودرم يعطي ليدج، والجرثومية تعطي الحيوانات المنوية." },
+
+  { type:"mcq", slide:25,
+    q:"الجسم الإسفنجي للقضيب (Corpus spongiosum) يستطيل عند القوس الفخذي ليكون:",
+    opts:["الحشفة القضيبية","السويقة (crus penis)","القميص الأبيض","بصلة القضيب"], a:3,
+    e:"السلايد: يستطيل الجسم الإسفنجي للقضيب عند القوس الفخذي ليكون انتفاخًا أو بصلة القضيب." }
+];
+
+const TOTAL = QUESTIONS.length;
+const quizArea = document.getElementById("quizArea");
+const resultArea = document.getElementById("resultArea");
+const bar = document.getElementById("bar");
+const barNum = document.getElementById("barNum");
+
+let queue = QUESTIONS.slice();
+let pos = 0;
+let answered = 0;
+let log = [];
+let locked = false;
+let mode = "all";
+
+function updateBar(){
+  const pct = answered === 0 ? 0 : (answered / queue.length) * 100;
+  bar.style.width = pct + "%";
+  barNum.textContent = answered + " من " + queue.length;
+}
+
+function chipText(q){
+  return q.type === "tf" ? "صح / غلط" : "اختيار من متعدد";
+}
+
+function renderQuestion(){
+  const q = queue[pos];
+  locked = false;
+  const optsHtml = q.opts.map(function(o,i){
+    const k = q.type === "tf" ? (i === 0 ? "✓" : "✗") : String(i+1);
+    return '<button class="opt" data-i="'+i+'"><span class="k">'+k+'</span><span class="t">'+o+'</span></button>';
+  }).join("");
+
+  quizArea.innerHTML =
+    '<div class="card">' +
+      '<div class="chips">' +
+        '<span class="chip">سؤال ' + (pos+1) + ' من ' + queue.length + '</span>' +
+        '<span class="chip">' + chipText(q) + '</span>' +
+        '<span class="chip slide">سلايد ' + q.slide + '</span>' +
+      '</div>' +
+      '<div class="qtext">' + q.q + '</div>' +
+      '<div class="opts" id="opts">' + optsHtml + '</div>' +
+      '<div id="fbWrap"></div>' +
+    '</div>';
+
+  document.getElementById("opts").addEventListener("click", function(ev){
+    const btn = ev.target.closest(".opt");
+    if(!btn || locked) return;
+    choose(parseInt(btn.dataset.i, 10));
+  });
+  updateBar();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function choose(i){
+  if(locked) return;
+  locked = true;
+  const q = queue[pos];
+  const correct = (i === q.a);
+  const btns = Array.prototype.slice.call(document.querySelectorAll("#opts .opt"));
+  btns.forEach(function(b,idx){
+    b.disabled = true;
+    if(idx === q.a) b.classList.add("correct");
+    if(idx === i && !correct) b.classList.add("wrong");
+    if(idx === i) b.classList.add("chosen");
+  });
+
+  const fb = document.createElement("div");
+  fb.className = "fb " + (correct ? "ok" : "no");
+  fb.innerHTML =
+    '<div class="head">' + (correct ? "صح ✔" : "غلط ✘ — الصح: " + q.opts[q.a]) + '</div>' +
+    '<div class="exp">' + q.e + '</div>' +
+    '<span class="src">من سلايد ' + q.slide + '</span>';
+  const wrap = document.getElementById("fbWrap");
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const next = document.createElement("button");
+  next.className = "btn primary";
+  const last = (pos === queue.length - 1);
+  next.textContent = last ? "شوف النتيجة" : "السؤال اللي بعده";
+  next.addEventListener("click", function(){
+    if(last){ showResult(); }
+    else { pos++; renderQuestion(); }
+  });
+  actions.appendChild(next);
+  wrap.appendChild(actions);
+
+  log.push({ q:q, chosen:i, correct:correct });
+  answered++;
+  updateBar();
+  next.focus();
+}
+
+function pct(){
+  if(!log.length) return 0;
+  const right = log.filter(function(x){return x.correct;}).length;
+  return Math.round((right / log.length) * 100);
+}
+
+function verdict(p){
+  if(p >= 90) return "ممتاز — الغدد الملحقة والقضيب بقوا في دماغك. اقفل المحاضرة وروح للي بعدها.";
+  if(p >= 75) return "كويس. الأخطاء اللي تحت هي اللي تستاهل دقيقة مراجعة، مش المادة كلها.";
+  if(p >= 50) return "نص ونص. راجع سلايدات الغدد الملحقة والقضيب تاني، وبعدها أعد الأخطاء بس.";
+  return "المحاضرة لسه محتاجة لفة تانية — خصوصًا الغدد الملحقة والقضيب. اقرا السلايدات اللي تحت وبعدين أعد الامتحان.";
+}
+
+function showResult(){
+  const right = log.filter(function(x){return x.correct;}).length;
+  const p = pct();
+  const wrong = log.filter(function(x){return !x.correct;});
+
+  let missHtml = "";
+  if(wrong.length === 0){
+    missHtml = '<div class="note">مفيش أخطاء خالص — ٢٥ من ٢٥. 👌</div>';
+  } else {
+    missHtml = wrong.map(function(x){
+      return '<div class="miss">' +
+        '<div class="mq">' + x.q.q + '</div>' +
+        '<div class="row">إجابتك: <b class="bad-t">' + x.q.opts[x.chosen] + '</b></div>' +
+        '<div class="row">الصح: <b class="ok-t">' + x.q.opts[x.q.a] + '</b></div>' +
+        '<div class="exp">' + x.q.e + ' <span class="chip slide">سلايد ' + x.q.slide + '</span></div>' +
+      '</div>';
+    }).join("");
+  }
+
+  quizArea.innerHTML = "";
+  resultArea.classList.remove("hidden");
+  resultArea.innerHTML =
+    '<div class="card">' +
+      '<div class="score-big">' + p + '%</div>' +
+      '<div class="score-sub">' + right + ' صح من ' + log.length + ' سؤال</div>' +
+      '<p class="verdict">' + verdict(p) + '</p>' +
+      '<div class="actions">' +
+        '<button class="btn primary" id="again">أعد من الأول</button>' +
+        (wrong.length ? '<button class="btn ghost" id="redoWrong">اختبرني في الأخطاء بس (' + wrong.length + ')</button>' : '') +
+        '<button class="btn line" id="jumpMiss">انزل لسكشن «الأخطاء بس»</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card" id="missSection">' +
+      '<h2 class="sec" style="margin-top:0">الأخطاء بس (' + wrong.length + ')</h2>' +
+      missHtml +
+    '</div>';
+
+  const againBtn = document.getElementById("again");
+  if(againBtn) againBtn.addEventListener("click", function(){ start(QUESTIONS.slice(), "all"); });
+
+  const rw = document.getElementById("redoWrong");
+  if(rw) rw.addEventListener("click", function(){
+    start(wrong.map(function(x){return x.q;}), "wrong");
+  });
+
+  const jm = document.getElementById("jumpMiss");
+  if(jm) jm.addEventListener("click", function(){
+    document.getElementById("missSection").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function start(list, m){
+  queue = list;
+  mode = m;
+  pos = 0;
+  answered = 0;
+  log = [];
+  resultArea.classList.add("hidden");
+  resultArea.innerHTML = "";
+  renderQuestion();
+}
+
+start(QUESTIONS.slice(), "all");
+</script>
+</body>
+</html>
