@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان أسئلة الامتحانات السابقة — فسيولوجيا التناسل</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#15202b; --muted:#5d6b7a;
+    --accent:#0f766e; --accent-soft:#e6f4f1;
+    --ok:#137a3f; --ok-bg:#e7f6ec; --bad:#b42318; --bad-bg:#fdecea;
+    --line:#e2e8ee;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", "Arial", system-ui, sans-serif;
+    font-size:17px; line-height:1.85;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+  header.top{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;margin-bottom:12px;
+  }
+  header.top h1{font-size:19px;margin:0 0 4px;line-height:1.5}
+  header.top p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .bar{flex:1;height:9px;background:#e8edf2;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s ease}
+  .bar-num{font-size:13px;color:var(--muted);min-width:56px;text-align:left;font-variant-numeric:tabular-nums}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px;margin-bottom:12px;
+  }
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{
+    font-size:12px;padding:3px 10px;border-radius:99px;background:#eef2f6;color:#3d4a58;
+    border:1px solid #e1e8ef;
+  }
+  .chip.slide{background:var(--accent-soft);color:#0b5d57;border-color:#cfe9e4}
+  .qtext{font-size:18.5px;font-weight:600;line-height:1.9;margin:2px 0 14px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+    background:#fbfcfd;border:1.5px solid #dde5ec;border-radius:12px;
+    padding:11px 13px;font:inherit;color:inherit;cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .k{
+    flex:0 0 26px;height:26px;border-radius:50%;background:#eef2f6;color:#41505f;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:2px;
+  }
+  .opt .t{flex:1;font-size:16.5px;line-height:1.75}
+  .opt.chosen{border-color:#8ea4b6;background:#f2f6fa}
+  .opt.correct{border-color:#9ed3b0;background:var(--ok-bg)}
+  .opt.correct .k{background:#bfe4ca;color:#0d5c30}
+  .opt.wrong{border-color:#f0b3ad;background:var(--bad-bg)}
+  .opt.wrong .k{background:#f6c9c4;color:#8f1d14}
+  .opt:disabled{cursor:default}
+  .fb{
+    margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.8;
+    border:1px solid;
+  }
+  .fb.ok{background:var(--ok-bg);border-color:#b9e0c6;color:#0c5330}
+  .fb.no{background:var(--bad-bg);border-color:#f2c1bb;color:#8a1c12}
+  .fb .head{font-weight:700;margin-bottom:2px}
+  .fb .exp{color:#23303c;font-weight:400}
+  .fb .src{display:inline-block;margin-top:6px;font-size:12.5px;color:#4b5a68;background:#ffffff9c;border:1px solid #d9e2ea;border-radius:99px;padding:2px 9px}
+  .btn{
+    display:block;width:100%;border:0;border-radius:12px;padding:13px 16px;
+    font:inherit;font-weight:700;cursor:pointer;
+  }
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid #cfe9e4}
+  .btn.line{background:#fff;color:#3d4a58;border:1.5px solid #dde5ec}
+  .actions{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .score-big{font-size:44px;font-weight:800;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+  .score-sub{color:var(--muted);font-size:14.5px;margin-top:2px}
+  .verdict{font-size:16px;margin:10px 0 0;line-height:1.85}
+  h2.sec{font-size:17px;margin:18px 0 8px}
+  .miss{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px;background:#fff}
+  .miss .mq{font-weight:600;line-height:1.8;margin-bottom:6px}
+  .miss .row{font-size:14.5px;line-height:1.8;color:#33404d}
+  .miss .row b{font-weight:700}
+  .miss .bad-t{color:var(--bad)}
+  .miss .ok-t{color:var(--ok)}
+  .miss .exp{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.8}
+  .hidden{display:none !important}
+  .foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:16px;line-height:1.8}
+  .note{background:#fff8e6;border:1px solid #f2e0b0;color:#6b5312;border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.8}
+
+  .secbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    background:#fbfcfd;border:1.5px solid #dde5ec;border-radius:14px;padding:13px 14px;
+    font:inherit;color:inherit;cursor:pointer;text-align:right;margin-bottom:9px}
+  .secbtn:active{transform:scale(.995)}
+  .secbtn .nm{display:block;font-weight:700;font-size:16.5px;line-height:1.5}
+  .secbtn .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+  .secbtn .cnt{flex:0 0 auto;font-size:12.5px;background:var(--accent-soft);color:#0b5d57;
+    border:1px solid #cfe9e4;border-radius:99px;padding:3px 10px;font-weight:700}
+  .hidden{display:none}
+  .note{background:#f2f6fa;border:1px solid #dde5ec;border-radius:12px;padding:11px 13px;font-size:14.5px;color:#33414f}
+  .miss{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+  .miss:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .mq{font-weight:700;font-size:16px;line-height:1.7;margin-bottom:6px}
+  .row{font-size:14.5px;color:#3d4a58;margin:2px 0}
+  .ok-t{color:var(--ok)} .bad-t{color:var(--bad)}
+  .exp{font-size:14.5px;line-height:1.75;color:#23303c;margin-top:5px}
+  .sec{font-size:16px;margin:2px 0 10px;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>أسئلة الصح والغلط والاختياري — من أوراق الامتحانات السابقة</h1>
+    <p>82 سؤال من ١٣ ورقة امتحان (٢٠١٤–٢٠٢٦) · تحت كل سؤال الإجابة والسبب</p>
+    <div class="bar-row">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="bar-num" id="barNum"></div>
+    </div>
+  </header>
+  <div id="quizArea"></div>
+  <div id="resultArea" class="hidden"></div>
+  <div class="foot">الأسئلة من أوراق الامتحانات نفسها، من غير أي سؤال مضاف من برّا.</div>
+</div>
+<script>
+const DATA = {"sections":[{"id":1,"name":"الهرمونات","n":14,"mcq":5,"tf":9},{"id":2,"name":"الجهاز التناسلي الأنثوي","n":3,"mcq":3,"tf":0},{"id":3,"name":"تحديد الجنس والبلوغ","n":7,"mcq":4,"tf":3},{"id":4,"name":"البويضة والحويصات ودورة الشبق","n":17,"mcq":7,"tf":10},{"id":5,"name":"التبويض والجسم الأصفر وتنظيم الشياع","n":3,"mcq":0,"tf":3},{"id":6,"name":"الإخصاب","n":14,"mcq":4,"tf":10},{"id":7,"name":"الحمل والولادة","n":2,"mcq":1,"tf":1},{"id":8,"name":"الذكور والسائل المنوي والتلقيح الصناعي","n":22,"mcq":8,"tf":14}],"questions":[{"s":1,"t":"mcq","q":"هرمون يوجد في سيرم الفرس الحامل ويشابه FSH في تركيبته وتأثيره","o":["PMSG2α","PMSG","HCG","ICSH"],"a":1,"e":"PMSG بيتفرز من أكياس الرحم في الفرس الحامل شبهه بـ FSH ألنه بينشط نمو الحويصلات، وعشان كده بيستخدم في تزامن الشياع HCG بيشبه LH مش FSH"},{"s":1,"t":"mcq","q":"هرمون يوجد في بول السيدات الحوامل ويشابه LH في تركيبه وتأثيره","o":["PMSG2α","PMSG","HCG","ICSH"],"a":2,"e":"HCG من المشيمة في الإنسان وبيطلع في البول شبهه بـ LH ألنه بيثبت الجسم الأصفر ويحافظ على الحمل"},{"s":1,"t":"mcq","q":"هرمون يفرز من المبيض والخصية وله تأثير مثبط على إفراز الهرمونات الجانودوتروفية","o":["Testosterone","Oxytocin","Inhibin","أ، ج معًا"],"a":2,"e":"Inhibin من الخلايا الحبيبية في المبيض وخلايا سيرتولي في الخصية تأثيره المباشر على FSH، وأهم العوامل المثبطة لنمو بقية الحويصلات"},{"s":1,"t":"mcq","q":"هرمون يزيد حساسية الخلايا الحبيبية لهرمون FSH","o":["Oxytocin","الإستروجين","البرولاكتين","LH"],"a":1,"e":"الإستروجين بيعمل up-regulation لمستقبلات FSH على الخلايا الحبيبية النتيجة إن الحويصلة السائدة تستجيب لـ FSH أكتر وتفرز إستروجين أكتر (تغذية رجعية موجبة)"},{"s":1,"t":"mcq","q":"الهرمون الرئيسي في إتمام العمليات التناسلية في إناث الأبقار","o":["FSH","Relaxin","Gn-RH","ب، ج معًا"],"a":2,"e":"السلايد بتسمي GnRH الهرمون الرئيسي ألنه المتحكم الأعلى اللي بينّزل FSH و LH لو ظهرت صيغة «ب، ج معًا» فهي شاملة FSH كذلك، لكن الرئيسي في السلايد GnRH"},{"s":1,"t":"tf","q":"العلاقة بين إفراز GnRH والهرمونات الجانودوتروفية علاقة إسترجاعية سالبة","o":["صح","غلط"],"a":0,"e":"التغذية الرجعية السالبة هي الأساس: زيادة الجانودوتروفين بتثبط GnRH الفخ: نفس العبارة بتيجي بـ«موجبة» وتبقى خطأ"},{"s":1,"t":"tf","q":"العلاقة بين إفراز GnRH والهرمونات الجانودوتروفية علاقة إسترجاعية موجبة","o":["صح","غلط"],"a":1,"e":"الأساس سالبة مش موجبة الموجبة موجودة لكن بين الإستروجين و GnRH وقت الذروة بس"},{"s":1,"t":"tf","q":"العلاقة بين إفراز GnRH وهرمون الإستروجين علاقة إسترجاعية موجبة","o":["صح","غلط"],"a":0,"e":"وقت ذروة الإستروجين (قبل LH surge) الإستروجين بيعمل تغذية رجعية موجبة على GnRH دي الحالة الوحيدة اللي بتقلب فيها العلاقة"},{"s":1,"t":"tf","q":"العلاقة بين إفراز GnRH وهرمون الإستروجين علاقة إسترجاعية سالبة","o":["صح","غلط"],"a":1,"e":"وقت الذروة العلاقة موجبة باقي الدورة سالبة، لكن العبارة المطلقة كده خطأ"},{"s":1,"t":"tf","q":"يلعب هرمون البرولاكتين دورًا هامًا في عدم إضمحلال الجسم الأصفر","o":["صح","غلط"],"a":0,"e":"البرولاكتين من عوامل Luteotrophic اللي بتحافظ على الجسم الأصفر كذلك بينمّي الغدد اللبنية"},{"s":1,"t":"tf","q":"يتأثر عمل الغدة الجنسية بشكل أساسي بإفراز الهرمونات الجانودوتروفية","o":["صح","غلط"],"a":0,"e":"FSH و LH هما اللي بيحكموا المبيض والخصية من غيرهم الغدة الجنسية بتضمر"},{"s":1,"t":"tf","q":"يزيد نشاط قناة المبيض إلفراز السوائل في مرحلة Follicular Phase تحت تأثير انخفاض هرمون الإستروجين","o":["صح","غلط"],"a":1,"e":"في المرحلة الجريبية الإستروجين مرتفع مش منخفض الزيادة تحت تأثير ارتفاع الإستروجين"},{"s":1,"t":"tf","q":"يقل نشاط خلايا المبيض إلفراز السوائل في مرحلة Luteal Phase تحت تأثير التركيز المرتفع من البروجسترون","o":["صح","غلط"],"a":0,"e":"البروجسترون العالي بيثبط نشاط المبيض وإفراز السوائل الجسم الأصفر هو المسيطر في المرحلة دي"},{"s":1,"t":"tf","q":"زيادة هرمون ICSH يؤثر بشكل إيجابي على الخلايا البينية إلنتاج هرمون التستوستيرون","o":["صح","غلط"],"a":0,"e":"ICSH هو نفسه LH في الذكر، وبيحفّز خلايا ليدج (البينية) النتيجة تستوستيرون عالي يدعم تكوين الحيوانات المنوية"},{"s":2,"t":"mcq","q":"تعلق قناة المبيض في تجويف الجسم بواسطة جزء من الرباط العريض يسمى","o":["Mesovarium","Myometrium","Mesosalpinx","Mesometrium"],"a":0,"e":"الرباط العريض تالت أجزاء Mesovarium: للمبيض Mesosalpinx، لقناة البيض Mesometrium، للرحم الورقة مكتوبة «قناة المبيض» والإجابة المعتمدة. Mesovarium لو الصيغة «قناة البيض» oviduct/ تبقى Mesosalpinx"},{"s":2,"t":"mcq","q":"يحدث بها الحمل في قرني الرحم في","o":["الأغنام والأبقار (رحم Bicornuate)","الخنازير والكلاب","ب، ج معًا","كل ما سبق"],"a":0,"e":"الأبقار والأغنام رحمها Bicornuate والحمل بيتم في القرن الأرانب والقططDuplex، والإنسان والقردة Simplex"},{"s":2,"t":"mcq","q":"يتم عودة الرحم إلى حجمه الطبيعي بعد الولادة بحوالي 20 إلى 25 يومًا في","o":["الأبقار والجاموس","الأرانب","الخيل","الأغنام والماعز"],"a":0,"e":"عودة الرحم (involution) 20 إلى 25 يوم في الأبقار والجاموس بعدها بتبدأ فترة انعدام النشاط المبيضي ثم أول شياع"},{"s":3,"t":"mcq","q":"في حالة شاذة تحدث نتيجة وجود جين متنحي مرتبط بالجنس ويؤثر سلبيًا على مستقبلات التستوستيرون","o":["Mullerian","Free Martin","Sterility","Testicular Feminization (AIS)"],"a":3,"e":"الجين بيخّرب مستقبلات التستوستيرون فالأنسجة مش بتستجيب للهرمون النتيجة أنثى من الخارج ومعاها خصية جوه، وبتطلع عقيمة Freemartin حاجة تانية: توأم ذكر وأنثى والتحام الأوعية بين المشيمتين"},{"s":3,"t":"mcq","q":"في حالة شاذة تحدث في الماشية وتكون فيها الأنثى عقيمة","o":["Testicular Feminization","Free Martin","Mullerian","Sterility"],"a":1,"e":"توأم ذكر وأنثى والتحام الأوعية الدموية بين المشيمتين بيخلي هرمونات الذكر تأثر على الأنثى الأنثى بتطلع عقيمة وأعضاؤها التناسلية مش كاملة"},{"s":3,"t":"mcq","q":"القناة التي تتطور إلى القناة التناسلية الأنثوية هي","o":["قناة وولف","قناة مولر","الوعاء الناقل","أ، ب معًا"],"a":1,"e":"قناة مولر بتكوّن قناة البيض والرحم وعنق الرحم والمهبل قناة وولف بتكوّن البربخ والوعاء الناقل والحويصلات المنوية في الذكر في الذكر AMH بضمر قناة مولر"},{"s":3,"t":"mcq","q":"من العوامل التي تؤثر على العمر عند البلوغ الجنسي","o":["النوع والسلالة","الظروف البيئية","معدل إفراز هرمون GnRH","عدد التوائم"],"a":2,"e":"السؤال فيه أكتر من إجابة صح — النوع والسلالة والظروف البيئية عوامل مؤكدة كذلك. اختر معدل إفراز GnRH ألنه الزناد الفسيولوجي المباشر البلوغ بيعتمد على اكتمال محور تحت المهاد ← ← GnRH نخامية ← غدد جنسية عدد التوائم مش من العوامل المذكورة في السلايدات"},{"s":3,"t":"tf","q":"يشترك محور الهيبوثالامس – الغدة النخامية – الغدة الجنسية في تحديد وقت البلوغ","o":["صح","غلط"],"a":0,"e":"البلوغ = اكتمال المحور وبداية إفرازه بكميات كافية العوامل التانية (تغذية، وزن، ضوء) بتأثر على المحور نفسه"},{"s":3,"t":"tf","q":"يرتفع إفراز هرمون GnRH عند نزع المبيض من الأبقار قبل سن البلوغ","o":["صح","غلط"],"a":0,"e":"نزع المبيض بيشيل التغذية الرجعية السالبة (الإستروجين) فيرتفع GnRH نفس المبدأ في الذكر بعد الخصي"},{"s":3,"t":"tf","q":"تنتهي مرحلة التضاعف Primordial germ cell للبويضات بعد الميلاد في المجترات","o":["صح","غلط"],"a":1,"e":"التضاعف بيخلص قبل الميلاد بعد الميلاد مفيش تضاعف، اللي بيحصل نضج واختزال قبل التبويض"},{"s":4,"t":"mcq","q":"تبدأ الموجة الأولى من النمو والتطور الحويصلي في اليوم..... من التبويض","o":["الأول","الثاني","الرابع عشر","الخامس"],"a":0,"e":"الموجة الأولى بتبدأ في اليوم الأول من الدورة لو البروجسترون عالي، الحويصلة السائدة في الموجة الأولى والثانية بتضمحل"},{"s":4,"t":"mcq","q":"تبدأ الموجة الثانية من النمو والتطور الحويصلي في اليوم..... بعد التبويض","o":["السادس","الرابع عشر","التاسع","السابع عشر"],"a":2,"e":"الموجة الثانية بتبدأ في اليوم التاسع الفخ في صح/غلط: بيغيروا الرقم للتاسع ← السابع الموجة الثالثة حوالي اليوم 18 وهي اللي بتوصل للتبويض"},{"s":4,"t":"mcq","q":"هرمون..... هو الهرمون الرئيسي المسؤول عن نمو وتطور الحويصلة المبيضية وتكوين الفراغ الحويصلي","o":["FSH","Estrogen","Oxytocin","LH"],"a":0,"e":"FSH بينشط نمو الحويصلة وتكوين الـ Antrum الإستروجين ناتج عن النمو مش السبب فيه LH دوره في التبويض وتكوين الجسم الأصفر"},{"s":4,"t":"mcq","q":"المخاط المفرز من الشفرين في فترة ما قبل الشياع يتميز بـ","o":["مرتفع اللزوجة","متوسط اللزوجة","القوام المائي","منخفض اللزوجة"],"a":3,"e":"السلايد: المخاط اللي لزوجته قليلة في ما قبل الشبق في الشياع بيزيد في الكمية وبيبقى مائي وأكثر شفافية"},{"s":4,"t":"mcq","q":"يبدأ تركيز هرمون الإستراديول في الدم في الأبقار في الزيادة التدريجية في مرحلة","o":["ما قبل الشياع","فترة الشياع","ما بعد الشياع","السكون"],"a":0,"e":"الإستراديول بيبدأ يزيد في Proestrus مع نمو الحويصلة القمة بتوصل في الشياع وهي اللي بتعمل LH surge"},{"s":4,"t":"mcq","q":"من أسباب انخفاض كفاءة اكتشاف الشياع في الجاموس المصري حدوث","o":["الشياع الصامت","التوبويض الصامت","خمول المبياض","لا شيء مما سبق"],"a":0,"e":"الشياع الصامت (Silent heat) أشهر سبب في الجاموس — علامات شياع ضعيفة أو غايبة النتيجة تفويت الشياع وطول الفترة بين الولادات"},{"s":4,"t":"mcq","q":"من العوامل التي تؤثر على طول فترة الشياع","o":["موسم التلقيح","وجود ذكر آخر في حالة الشياع","ارتفاع درجة الحرارة","الرضاعة"],"a":2,"e":"السلايدات بتذكر طول الشياع لكل نوع وميعاده، لكن مفيش قائمة صريحة للعوامل — الإجابة ترجيحية ارتفاع درجة الحرارة بيقصّر فترة الشياع ويقلل ظهور علاماته الرضاعة بتأثر على انعدام النشاط المبيضي بعد الولادة أكتر من طول الشياع"},{"s":4,"t":"tf","q":"لا تنمو الحويصلة السائدة في وجود مستوى منخفض من البروجسترون ولا يحدث لها تبويض","o":["صح","غلط"],"a":1,"e":"الحويصلة السائدة بتنمو في وجود بروجسترون منخفض المشكلة بتحصل لو البروجسترون عالي — ساعتها بتضمحل"},{"s":4,"t":"tf","q":"يكتمل تطور الحويصلة السائدة في حالة وجود مستوى عالي من هرمون البروجسترون","o":["صح","غلط"],"a":1,"e":"البروجسترون العالي بيمنع اكتمال التطور بيخلي الحويصلة السائدة تضمحل في الموجة الأولى والتانية"},{"s":4,"t":"tf","q":"تبدأ الموجة الثانية من موجات النمو والتطور الحويصلي في اليوم السابع من التبويض","o":["صح","غلط"],"a":1,"e":"بتبدأ في اليوم التاسع تغيير الرقم ده هو الفخ المتكرر"},{"s":4,"t":"tf","q":"لا يخضع نمو الحويصلات المبيضية حتى مرحلة الحويصلات النامية إلى تأثير هرمونات النخامية","o":["صح","غلط"],"a":0,"e":"نمو الحويصلات لحد مرحلة الحويصلة النامية مستقل عن هرمونات النخامية؛ الاعتماد على FSH بيبدأ بعد كده عند تكوين الفراغ الحويصلي والاختيار والسيادة."},{"s":4,"t":"tf","q":"فترة الحياة المخصبة لبويضات الأبقار أكثر من 12 ساعة","o":["صح","غلط"],"a":1,"e":"بويضة الأبقار 8 إلى 12 ساعة عشان كده التوقيت في التلقيح مهم جدًا"},{"s":4,"t":"tf","q":"تقدر الفترة التي تستغرقها البويضة للمرور في قناة المبيض حوالي 4 إلى 7 أيام","o":["صح","غلط"],"a":1,"e":"المرور في قناة البيض حوالي 3 إلى 4 أيام الإخصاب بيحصل في الأمبولة في أول جزء من الرحلة"},{"s":4,"t":"tf","q":"تعتبر طول الفترة الضوئية من أهم العوامل البيئية التي تتحكم في نشاط المبيض في الحيوانات موسمية التسال","o":["صح","غلط"],"a":0,"e":"الضوء هو العامل البيئي الرئيسي في الموسمية بيأثر عن طريق الغدة الصنوبرية والميلاتونين"},{"s":4,"t":"tf","q":"من أسباب انخفاض الكفاءة التناسلية في الجاموس المصري حدوث الشياع الصامت","o":["صح","غلط"],"a":0,"e":"الشياع الصامت أشهر سبب في الجاموس المصري النتيجة تفويت الشياع وطول الفترة بين الولادات"},{"s":4,"t":"tf","q":"يحدث التبويض في الأبقار والجاموس قبل انتهاء فترة الشياع","o":["صح","غلط"],"a":1,"e":"في الأبقار والجاموس التبويض بيحصل بعد انتهاء الشياع بحوالي 10–11 ساعة، مش قبله. باقي الأنواع بتبويض خلال الشياع نفسه."},{"s":4,"t":"tf","q":"تنمو الحويصلة السائدة في وجود مستوى مرتفع من هرمون البروجسترون ولا يحدث لها تبويض","o":["صح","غلط"],"a":1,"e":"الحويصلة السائدة بتنمو لما البروجسترون منخفض. لو البروجسترون عالي بتموت وتضمحل في الموجة الأولى أو التانية، واللي بيكمّل لحد التبويض هو انخفاض البروجسترون مع FSH."},{"s":5,"t":"tf","q":"يحدث التبويض تحت تأثير الإفراز القاعدي من هرمون LH","o":["صح","غلط"],"a":1,"e":"التبويض بيحدث تحت تأثير الـ LH Surge مش الإفراز القاعدي الإفراز القاعدي بيمسك الجسم الأصفر"},{"s":5,"t":"tf","q":"يستخدم هرمون البروستاجلاندين في بروتوكولات تنظيم دورات الشبق","o":["صح","غلط"],"a":0,"e":"PGF2α بيحلل الجسم الأصفر فيبدأ دورة جديدة بيستخدم في التزامن مع GnRH وبروجسترون"},{"s":5,"t":"tf","q":"يلعب الرحم دورًا هامًا في إضمحلال الجسم الأصفر","o":["صح","غلط"],"a":0,"e":"الرحم بيفرز PGF2α اللي بيرجع للجسم الأصفر عن طريق التبادل المضاد للتيار من غير الرحم الجسم الأصفر بيفضل مدة أطول"},{"s":6,"t":"mcq","q":"يتم تخزين الطاقة في الحيوان المنوي في","o":["رأس الحيوان المنوي","المنطقة الوسطى","منطقة الرقبة","كل ما سبق"],"a":1,"e":"القطعة الوسطى فيها الميتوكوندريا اللي بتنتج الطاقة اللازمة لحركة الذيل الرأس فيه النواة والأكروسوم، والذيل للحركة"},{"s":6,"t":"mcq","q":"يتم تنشيط الحيوانات المنوية داخل جسم الرحم عن طريق تكسير","o":["Hyaluronic","Nothing","Acrosome","Decapacitation factor"],"a":3,"e":"الـ Decapacitation factor موجود في بلازما السائل المنوي وبيغطي غشاء الحيوان المنوي إفرازات الرحم بتكسره فيقدر الحيوان المنوي يعمل Capacitation لو رجع لبلازما منوية تاني، العامل ده بيوقف التنشيط من جديد"},{"s":6,"t":"mcq","q":"يعرف..... بأنه التحام بين الغشاء الخارجي للأكروسوم والغشاء البروتوبلازمي للحيوان المنوي","o":["Acrosomal cap","Acrosome","Acrosome reaction","لا شيء مما سبق"],"a":2,"e":"تفاعل الأكروسوم بيفرز إنزيمات الأكروسين والهيالورونيداز لاختراق المنطقة الشفافة بيحصل بعد الـ Capacitation مش قبلها"},{"s":6,"t":"mcq","q":"تقدر الفترة اللازمة لعملية تنشيط الحيوانات المنوية معمليًا في المجترات بحوالي","o":["6 إلى 5 ساعات","24 ساعة","48 ساعة","1 إلى 2 ساعة"],"a":3,"e":"في المجترات 1 إلى 2 ساعة معمليًا بعدها الحيوان المنوي يبقى قادر على تفاعل الأكروسوم واختراق البويضة"},{"s":6,"t":"tf","q":"تقدر الفترة اللازمة لعملية تنشيط الحيوانات المنوية معمليًا في الطلائق 1 إلى 2 ساعة","o":["صح","غلط"],"a":0,"e":"في المجترات 1 إلى 2 ساعة الفخ: بيغيروا لـ 5 إلى 6 ساعات أو 2 إلى 1 ساعة بالعكس"},{"s":6,"t":"tf","q":"تقدر الفترة اللازمة لعملية تنشيط الحيوانات المنوية معمليًا في الطلائق 5 إلى 6 ساعة","o":["صح","غلط"],"a":1,"e":"المدة 1 إلى 2 ساعة 5 إلى 6 ساعات غلط"},{"s":6,"t":"tf","q":"الأكروسوم يغطي النهاية الأمامية لنواة الحيوان المنوي ويحتوي على إنزيمات الأكروسين والهيالورونيداز","o":["صح","غلط"],"a":0,"e":"الأكروسوم غطاء فوق النواة فيه الإنزيمات المحللة بيفرزها في تفاعل الأكروسوم لاختراق البويضة"},{"s":6,"t":"tf","q":"تلعب إفرازات الرحم دورًا هامًا في عملية تنشيط الحيوانات المنوية","o":["صح","غلط"],"a":0,"e":"إفرازات الرحم بتكسّر الـ Decapacitation factor كده الحيوان المنوي يبقى قادر على تفاعل الأكروسوم"},{"s":6,"t":"tf","q":"تلعب انقباضات الرحم دورًا أساسيًا في انتقال الحيوانات المنوية داخل الرحم أثناء الجماع","o":["صح","غلط"],"a":0,"e":"الحركة الذاتية لوحدها مش كافية الانقباضات (بالأوكسيتوسين والإستروجين) هي اللي بتنقلهم"},{"s":6,"t":"tf","q":"يعتمد انتقال الحيوانات المنوية خلال عنق الرحم على الحركة الذاتية للحيوانات المنوية","o":["صح","غلط"],"a":1,"e":"العامل الأساسي هو مخاط عنق الرحم وانقباضات الرحم الحركة الذاتية بتساعد لكنها مش الأساس"},{"s":6,"t":"tf","q":"متوسط طول فترة الحياة المخصبة للحيوانات المنوية 30 إلى 48 ساعة في الماشية والأغنام","o":["صح","غلط"],"a":0,"e":"حيوان منوي الأبقار والأغنام 30 إلى 48 ساعة أطول من عمر البويضة (8 إلى 12 ساعة)، عشان كده التلقيح بيسبق التبويض"},{"s":6,"t":"tf","q":"طول فترة حياة الحيوانات المنوية داخل الجهاز التناسلي للأنثى 24 ساعة في الإنسان ويكون قادر على الإخصاب","o":["صح","غلط"],"a":1,"e":"في الإنسان 72 ساعة والعبارة بتقول — 24 الرقم غلط"},{"s":6,"t":"tf","q":"طول فترة حياة الحيوانات المنوية داخل الجهاز التناسلي للأنثى 72 ساعة في الإنسان ولا يكون قادر على الإخصاب","o":["صح","غلط"],"a":1,"e":"الرقم صح (72 ساعة) لكن الجزء التاني غلط: بيكون قادر على الإخصاب الفخ في الشق التاني من العبارة"},{"s":6,"t":"tf","q":"الجزء الفعال من الحيوانات المنوية = العدد الكلي × الحركة التقدمية × % الحيوانات المنوية الحية","o":["صح","غلط"],"a":0,"e":"دي معادلة حساب الجزء الفعال (Effective sperm) بتستخدم في تحديد الجرعة والتلقيح"},{"s":7,"t":"mcq","q":"من مراحل الولادة..... والتي يبدأ فيها الرحم في الانقباض المنتظم بداية من قرني الرحم في اتجاه عنق الرحم","o":["مرحلة الإعداد","مرحلة طرد الأغشية الجنينية","ب، ج معًا","أ، ب معًا"],"a":0,"e":"مرحلة الإعداد هي اللي فيها الانقباض المنتظم من القرنين تجاه عنق الرحم بعدها مرحلة طرد الجنين ثم طرد الأغشية الجنينية"},{"s":7,"t":"tf","q":"العلاقة بين هرمون FSH والبروجسترون علاقة تأزرية في إتمام عملية التبويض في الأبقار","o":["صح","غلط"],"a":1,"e":"التأزر في التبويض بين LH والإستروجين مش FSH والبروجسترون البروجسترون العالي بيمنع التبويض أصلًا"},{"s":8,"t":"mcq","q":"من أنجح الطرق المستخدمة في حفظ السائل المنوي لفترات تصل إلى 10 أعوام","o":["الحفظ بالتخفيف","الحفظ بالتجميد","الحفظ بالتريد","كل ما سبق"],"a":1,"e":"التجميد (Cryopreservation) في النيتروجين السائل على 196 درجة تحت الصفر بيحفظ لسنوات طويلة مع الحفاظ على القدرة الإخصابية"},{"s":8,"t":"mcq","q":"عند تقييم السائل المنوي يعتبر..... للحيوان المنوي من أهم المقاييس على جودة السائل المنوي","o":["الحركة تقدمية سوطية","معدل إستهلاك الفركتوز","اللزوجة المعتدلة","كل ما سبق"],"a":0,"e":"الحركة التقدمية هي أهم مقياس ألنها اللي بتوصل الحيوان المنوي لموقع الإخصاب السلايد بتشترط إن العينة الصالحة للتجميد تكون حركتها التقدمية عالية"},{"s":8,"t":"mcq","q":"يعتبر قياس..... هو أول الاختبارات الميكروسكوبية للحكم على حركة الحيوانات المنوية","o":["Viscosity","Mass Motility","Color","Nothing"],"a":1,"e":"الحركة الجماعية (Mass Motility) أول حاجة بتتفحص تحت الميكروسكوب بعدها الحركة الفردية التقدمية ثم نسبة الأحياء والشواذ"},{"s":8,"t":"mcq","q":"يميل لون السائل المنوي للأبقار إلى اللون","o":["الأبيض المزرق","الأبيض المصفر","الأصفر","الأبيض الشفاف"],"a":1,"e":"سائل الثيران يميل للأصفر الخفيف الجاموس مختلف: أبيض مائل للأزرق — الفرق ده بيتسأل"},{"s":8,"t":"mcq","q":"عدد الحيوانات المنوية في مم³ في حيوانات الجاموس","o":["100 مليون","300 مليون","500 مليون","800 مليون"],"a":3,"e":"سلايد الجاموس بيقول التركيز غالبًا أقل من الأبقار ويبلغ حوالي 800 مليون/مم³. ورقة 2022 كتبت الاختيارات (1000/2000/2500/500) من غير 800 — الرقم المعتمد من السلايد 800."},{"s":8,"t":"mcq","q":"يعمل..... على حماية الحيوانات المنوية من كرات الدم البيضاء الليمفاوية في الخصية","o":["الشبكة الخصوية","الحاجز الشبكي الخصوي (Blood-Testis Barrier)","FSH","ب، ج معًا"],"a":1,"e":"الحاجز الدموي الخصوي بيفصل الحيوانات المنوية عن الدم والليمفاويات فبيمنع تكوّن أجسام مضادة ضدها"},{"s":8,"t":"mcq","q":"لا يتم حفظ السائل المنوي إذا كانت نسبة الحيوانات المنوية الشاذة بالقذفة أكثر من","o":["15%","10%","5%","20%"],"a":0,"e":"شروط العينة الصالحة: الشواذ لا تزيد عن 15%، والميت لا يزيد عن 20%، والحركة لا تقل عن 60%. فوق 15% شواذ العينة تترفض للحفظ."},{"s":8,"t":"mcq","q":"من العوامل التي يجب توافرها لنجاح التلقيح الصناعي","o":["التلقيح في الوقت المناسب","وضع السائل المنوي في المكان المناسب بالقناة التناسلية","القدرة الإخصابية للإسبرمات","جودة السائل المنوي"],"a":0,"e":"التوقيت هو العامل الحاسم — لازم يكون في النصف الثاني من الشياع (7 إلى 18 ساعة من بدايته في الأبقار) الباقي شروط لازمة كذلك، لكن اللي بيتسأل عليه كعامل حاسم هو التوقيت"},{"s":8,"t":"tf","q":"في حالة التلقيح الطبيعي في الأبقار يتم قذف السائل المنوي داخل عنق الرحم","o":["صح","غلط"],"a":1,"e":"القذف في المهبل بعدها الحيوانات المنوية بتعبر عنق الرحم لمخاطه"},{"s":8,"t":"tf","q":"في حالة التلقيح الطبيعي في الجاموس يتم قذف السائل المنوي داخل عنق الرحم","o":["صح","غلط"],"a":1,"e":"القذف في المهبل نفس قاعدة الأبقار والأغنام"},{"s":8,"t":"tf","q":"زيادة هرمون ICSH يؤثر بشكل إيجابي على الخلايا البينية إلنتاج هرمون التستوستيرون","o":["صح","غلط"],"a":0,"e":"ICSH = LH في الذكر بيحفّز خلايا ليدج إلنتاج التستوستيرون"},{"s":8,"t":"tf","q":"يعتبر هرمون ICSH ضروريًا لنمو الخصية في مرحلة ما قبل البلوغ","o":["صح","غلط"],"a":0,"e":"ICSH ضروري لنمو الخصية قبل البلوغ نقصه بيأثر على النمو"},{"s":8,"t":"tf","q":"لا يؤثر نقص إفراز هرمون ICSH على نمو الخصية قبل البلوغ","o":["صح","غلط"],"a":1,"e":"نقص ICSH بيأثر سلبيًا على نمو الخصية عكس العبارة اللي فوق"},{"s":8,"t":"tf","q":"يستمر نشاط الخصية المعلقة داخل الجسم في إنتاج هرمون التستوستيرون وإنتاج الحيوانات المنوية","o":["صح","غلط"],"a":1,"e":"التستوستيرون بيستمر (خلايا ليدج) لكن تكوين الحيوانات المنوية بيتوقف حرارة الجسم أعلى من حرارة الخصية"},{"s":8,"t":"tf","q":"يطلق مصطلح Spermatogenesis على المراحل الأربعة لتكوين الحيوانات المنوية","o":["صح","غلط"],"a":0,"e":"التكاثر والنمو والنضج والتحول أربع مراحل"},{"s":8,"t":"tf","q":"تعتبر القنيات المنوية هي الوحدة الوظيفية الرئيسية في الخصية لتكوين الحيوانات المنوية","o":["صح","غلط"],"a":0,"e":"القنيات المنوية (Seminiferous tubules) هي مكان تكوين الحيوانات المنوية بينها خلايا سيرتولي وخلايا بينية"},{"s":8,"t":"tf","q":"تستغرق المرحلة الأولى من عملية تكوين الحيوانات المنوية في الأغنام من 15 إلى 17 يومًا","o":["صح","غلط"],"a":0,"e":"المرحلة الأولى (التكاثر Spermatocytogenesis) حوالي 15 إلى 17 يوم في الأغنام الدورة الكاملة أطول"},{"s":8,"t":"tf","q":"يتم حفظ السائل المنوي بالتجميد في النيتروجين السائل على 196 درجة تحت الصفر","o":["صح","غلط"],"a":0,"e":"النيتروجين السائل على 196 درجة تحت الصفر بيحفظ لسنوات طويلة"},{"s":8,"t":"tf","q":"تجميد الحيوانات المنوية بسرعة زائدة يؤدي إلى صدمة البرد وتكوين بلورات ثلجية داخلية","o":["صح","غلط"],"a":0,"e":"التجميد لازم يكون تدريجي السرعة الزائدة بتكوّن بلورات ثلجية بتخّرم الغشاء"},{"s":8,"t":"tf","q":"الحاجز الدموي الخصوي يقوم بالاحتفاظ بمستويات محددة من البروتين الرابط للأندروجين والإنبين","o":["صح","غلط"],"a":0,"e":"الحاجز بيفصل الدم عن الأنبيبة المنوية ويحافظ على البيئة المناسبة ABP من خلايا سيرتولي بيربط التستوستيرون"},{"s":8,"t":"tf","q":"من ميزات التلقيح الصناعي التحسين الوراثي والتهجين وزيادة الدقة في الانتخاب","o":["صح","غلط"],"a":0,"e":"بيسمح باستخدام طلائق ممتازة على أعداد كبيرة من الإناث وبيقلل انتشار الأمراض"},{"s":8,"t":"tf","q":"يعتبر إفرازات التروفوبالست دورًا هامًا في التعرف المبكر للأم على وجود الجنين وحدوث الحمل","o":["صح","غلط"],"a":0,"e":"بروتينات التروفوبالست هي إشارة التعرف الجنيني بتمنع تحلل الجسم الأصفر فبيستمر الحمل"}]};
+const SECTIONS = DATA.sections, QUESTIONS = DATA.questions;
+const TOTAL = QUESTIONS.length;
+const quizArea = document.getElementById("quizArea");
+const resultArea = document.getElementById("resultArea");
+const bar = document.getElementById("bar");
+const barNum = document.getElementById("barNum");
+
+let queue = [], pos = 0, answered = 0, log = [], locked = false, scope = "all";
+
+function updateBar(){
+  const pct = answered === 0 ? 0 : (answered / queue.length) * 100;
+  bar.style.width = pct + "%";
+  barNum.textContent = answered + " من " + queue.length;
+}
+function showBar(on){ document.querySelector(".bar-row").style.display = on ? "flex" : "none"; }
+
+function home(){
+  showBar(false);
+  bar.style.width = "0%"; barNum.textContent = "";
+  resultArea.classList.add("hidden"); resultArea.innerHTML = "";
+  const rows = SECTIONS.map(function(s){
+    return '<button class="secbtn" data-sec="'+s.id+'">' +
+      '<span><span class="nm">'+s.name+'</span>' +
+      '<span class="sub">'+s.mcq+' اختيار من متعدد · '+s.tf+' صح/غلط</span></span>' +
+      '<span class="cnt">'+s.n+'</span></button>';
+  }).join("");
+  quizArea.innerHTML =
+    '<div class="card">' +
+      '<div class="qtext" style="margin-bottom:6px">هتحل إيه؟</div>' +
+      '<p class="sub" style="color:var(--muted);font-size:14px;margin:0 0 14px">' +
+        'امتحان شامل على كل الأسئلة، أو سكشن سكشن زي ما تحب.</p>' +
+      '<button class="btn primary" id="startAll">امتحان شامل — '+TOTAL+' سؤال</button>' +
+    '</div>' +
+    '<div class="card"><h2 class="sec" style="margin-top:0">سكشن سكشن</h2>' + rows + '</div>';
+  document.getElementById("startAll").addEventListener("click", function(){
+    start(QUESTIONS.slice(), "all");
+  });
+  quizArea.querySelectorAll(".secbtn").forEach(function(b){
+    b.addEventListener("click", function(){
+      const id = parseInt(b.dataset.sec,10);
+      start(QUESTIONS.filter(function(q){return q.s===id;}), "sec");
+    });
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderQuestion(){
+  const q = queue[pos];
+  locked = false;
+  showBar(true);
+  const optsHtml = q.o.map(function(o,i){
+    const k = q.t === "tf" ? (i === 0 ? "✓" : "✗") : String(i+1);
+    return '<button class="opt" data-i="'+i+'"><span class="k">'+k+'</span><span class="t">'+o+'</span></button>';
+  }).join("");
+  const secName = (SECTIONS.filter(function(s){return s.id===q.s;})[0]||{}).name || "";
+  quizArea.innerHTML =
+    '<div class="card">' +
+      '<div class="chips">' +
+        '<span class="chip">سؤال ' + (pos+1) + ' من ' + queue.length + '</span>' +
+        '<span class="chip">' + (q.t === "tf" ? "صح / غلط" : "اختيار من متعدد") + '</span>' +
+        '<span class="chip slide">' + secName + '</span>' +
+      '</div>' +
+      '<div class="qtext">' + q.q + '</div>' +
+      '<div class="opts" id="opts">' + optsHtml + '</div>' +
+      '<div id="fbWrap"></div>' +
+    '</div>';
+  document.getElementById("opts").addEventListener("click", function(ev){
+    const btn = ev.target.closest(".opt");
+    if(!btn || locked) return;
+    choose(parseInt(btn.dataset.i, 10));
+  });
+  updateBar();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function choose(i){
+  if(locked) return;
+  locked = true;
+  const q = queue[pos];
+  const correct = (i === q.a);
+  const btns = Array.prototype.slice.call(document.querySelectorAll("#opts .opt"));
+  btns.forEach(function(b,idx){
+    b.disabled = true;
+    if(idx === q.a) b.classList.add("correct");
+    if(idx === i && !correct) b.classList.add("wrong");
+    if(idx === i) b.classList.add("chosen");
+  });
+  const fb = document.createElement("div");
+  fb.className = "fb " + (correct ? "ok" : "no");
+  fb.innerHTML =
+    '<div class="head">' + (correct ? "صح ✔" : "غلط ✘ — الصح: " + q.o[q.a]) + '</div>' +
+    '<div class="exp">' + q.e + '</div>';
+  const wrap = document.getElementById("fbWrap");
+  wrap.appendChild(fb);
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const next = document.createElement("button");
+  next.className = "btn primary";
+  const last = (pos === queue.length - 1);
+  next.textContent = last ? "شوف النتيجة" : "السؤال اللي بعده";
+  next.addEventListener("click", function(){
+    if(last) showResult(); else { pos++; renderQuestion(); }
+  });
+  actions.appendChild(next);
+  wrap.appendChild(actions);
+  log.push({q:q, chosen:i, correct:correct});
+  answered++;
+  updateBar();
+  next.focus();
+}
+
+function pct(){
+  if(!log.length) return 0;
+  const right = log.filter(function(x){return x.correct;}).length;
+  return Math.round((right / log.length) * 100);
+}
+function verdict(p){
+  if(p >= 90) return "ممتاز — الأسئلة دي بقت في دماغك. اقفل وروح للي بعدها.";
+  if(p >= 75) return "كويس. الأخطاء اللي تحت هي اللي تستاهل دقيقة مراجعة، مش المادة كلها.";
+  if(p >= 50) return "نص ونص. راجع الأخطاء تحت، وبعدين أعدهم بس.";
+  return "الأسئلة دي لسه محتاجة لفة تانية. اقرا الأخطاء تحت، وبعدين أعدها.";
+}
+
+function showResult(){
+  showBar(false);
+  const right = log.filter(function(x){return x.correct;}).length;
+  const p = pct();
+  const wrong = log.filter(function(x){return !x.correct;});
+  let missHtml = "";
+  if(wrong.length === 0){
+    missHtml = '<div class="note">مفيش أخطاء خالص — '+log.length+' من '+log.length+'. 👌</div>';
+  } else {
+    missHtml = wrong.map(function(x){
+      return '<div class="miss">' +
+        '<div class="mq">' + x.q.q + '</div>' +
+        '<div class="row">إجابتك: <b class="bad-t">' + x.q.o[x.chosen] + '</b></div>' +
+        '<div class="row">الصح: <b class="ok-t">' + x.q.o[x.q.a] + '</b></div>' +
+        '<div class="exp">' + x.q.e + '</div>' +
+      '</div>';
+    }).join("");
+  }
+  quizArea.innerHTML = "";
+  resultArea.classList.remove("hidden");
+  resultArea.innerHTML =
+    '<div class="card">' +
+      '<div class="score-big">' + p + '%</div>' +
+      '<div class="score-sub">' + right + ' صح من ' + log.length + ' سؤال</div>' +
+      '<p class="verdict">' + verdict(p) + '</p>' +
+      '<div class="actions">' +
+        '<button class="btn primary" id="again">أعد من الأول</button>' +
+        (wrong.length ? '<button class="btn ghost" id="redoWrong">اختبرني في الأخطاء بس (' + wrong.length + ')</button>' : '') +
+        '<button class="btn line" id="jumpMiss">انزل لسكشن «الأخطاء بس»</button>' +
+        '<button class="btn line" id="backHome">رجوع للسكاشن</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card" id="missSection">' +
+      '<h2 class="sec" style="margin-top:0">الأخطاء بس (' + wrong.length + ')</h2>' + missHtml +
+    '</div>';
+  document.getElementById("again").addEventListener("click", function(){ start(QUESTIONS.slice(), "all"); });
+  const rw = document.getElementById("redoWrong");
+  if(rw) rw.addEventListener("click", function(){ start(wrong.map(function(x){return x.q;}), "wrong"); });
+  document.getElementById("jumpMiss").addEventListener("click", function(){
+    document.getElementById("missSection").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  document.getElementById("backHome").addEventListener("click", home);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function start(list, sc){
+  queue = list; scope = sc; pos = 0; answered = 0; log = [];
+  resultArea.classList.add("hidden"); resultArea.innerHTML = "";
+  if(!queue.length){ home(); return; }
+  renderQuestion();
+}
+
+home();
+</script>
+</body>
+</html>
